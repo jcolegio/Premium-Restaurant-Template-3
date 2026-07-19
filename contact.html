@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Reserve a table at Mujinzo, get directions to Lantern Row, or send us a message.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';">
+<title>Contact &amp; Reservations — Mujinzo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { paper:'#F3ECDD', sumi:'#17130F', hanko:'#C1442D', hankoDark:'#9B3320', gold:'#C9A24B', indigoDeep:'#1F3B3D', inkSoft:'#4A4234' },
+        fontFamily: { serif: ['Cormorant','serif'], sans: ['"Work Sans"','sans-serif'] }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-paper text-sumi font-sans antialiased">
+
+<header class="sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-sumi/10">
+  <nav class="max-w-7xl mx-auto px-6 md:px-10 h-18 py-3 flex items-center justify-between">
+    <a href="index.html" class="font-serif text-2xl font-semibold tracking-wide">MUJIN<span class="text-hanko">ZO</span></a>
+    <div class="hidden md:flex items-center gap-8 text-sm relative">
+      <a href="index.html" class="hover:text-hanko transition-colors">Home</a>
+      <div class="relative">
+        <button id="menuDropdownToggle" aria-expanded="false" class="hover:text-hanko transition-colors flex items-center gap-1">Menu <span class="text-xs">▾</span></button>
+        <div id="menuDropdownPanel" class="dropdown-panel absolute top-8 left-0 bg-white shadow-xl rounded-xl border border-sumi/10 py-2 w-48">
+          <a href="menu.html#starters" class="block px-4 py-2 text-sm hover:bg-paper">Small Plates</a>
+          <a href="menu.html#robata" class="block px-4 py-2 text-sm hover:bg-paper">Robata Grill</a>
+          <a href="menu.html#noodles" class="block px-4 py-2 text-sm hover:bg-paper">Noodles &amp; Rice</a>
+          <a href="menu.html#sweets" class="block px-4 py-2 text-sm hover:bg-paper">Sweets &amp; Drinks</a>
+        </div>
+      </div>
+      <a href="about.html" class="hover:text-hanko transition-colors">About</a>
+      <a href="faq.html" class="hover:text-hanko transition-colors">FAQ</a>
+      <a href="testimonials.html" class="hover:text-hanko transition-colors">Testimonials</a>
+      <a href="contact.html" aria-current="page" class="text-hanko font-medium">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="contact.html#reserve" class="hidden sm:inline-block bg-sumi text-paper text-sm font-medium px-5 py-2.5 rounded-full hover:bg-hanko transition-colors">Reserve a Table</a>
+      <button id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden p-2 -mr-2" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="md:hidden border-t border-sumi/10">
+    <div class="px-6 py-4 flex flex-col gap-3 text-sm">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="testimonials.html">Testimonials</a>
+      <a href="contact.html" class="text-hanko font-medium">Contact</a>
+      <a href="contact.html#reserve" class="bg-sumi text-paper text-center font-medium px-5 py-2.5 rounded-full">Reserve a Table</a>
+    </div>
+  </div>
+</header>
+
+<section class="max-w-4xl mx-auto px-6 md:px-10 pt-14 pb-8 text-center reveal in">
+  <p class="text-hanko text-sm font-medium tracking-[0.2em] uppercase mb-3">Come sit at the counter</p>
+  <h1 class="font-serif text-4xl md:text-5xl font-semibold leading-tight mb-4">Contact &amp; Reservations</h1>
+  <p class="text-inkSoft max-w-xl mx-auto">118 Lantern Row · Open Tuesday–Sunday, 5pm–11pm · Closed Mondays</p>
+</section>
+
+<!-- RESERVATION -->
+<section id="reserve" class="max-w-4xl mx-auto px-6 md:px-10 pb-16 scroll-mt-24">
+  <div class="reveal in bg-white rounded-3xl border border-sumi/10 p-6 md:p-10">
+    <h2 class="font-serif text-2xl md:text-3xl font-semibold mb-2">Book a table</h2>
+    <p class="text-sm text-inkSoft/70 mb-6">Tables up to 8 guests. For larger parties or full buyouts, use the message form below instead.</p>
+
+    <form id="reservationForm" novalidate>
+      <div class="hp-field" aria-hidden="true">
+        <label for="resWebsite">Leave this field empty</label>
+        <input type="text" id="resWebsite" name="resWebsite" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5 mb-5">
+        <div>
+          <label for="resName" class="block text-sm font-medium mb-1.5">Full name</label>
+          <input id="resName" name="resName" type="text" required maxlength="80" autocomplete="name" class="w-full rounded-xl border border-sumi/20 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-hanko">
+        </div>
+        <div>
+          <label for="resEmail" class="block text-sm font-medium mb-1.5">Email</label>
+          <input id="resEmail" name="resEmail" type="email" required maxlength="120" autocomplete="email" class="w-full rounded-xl border border-sumi/20 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-hanko">
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5 mb-5">
+        <div>
+          <label for="resPhone" class="block text-sm font-medium mb-1.5">Phone</label>
+          <input id="resPhone" name="resPhone" type="tel" required maxlength="20" autocomplete="tel" class="w-full rounded-xl border border-sumi/20 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-hanko">
+        </div>
+        <div>
+          <label for="resParty" class="block text-sm font-medium mb-1.5">Party size</label>
+          <select id="resParty" name="resParty" required class="w-full rounded-xl border border-sumi/20 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-hanko">
+            <option value="">Choose…</option>
+            <option value="1">1 guest</option>
+            <option value="2">2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+            <option value="5">5 guests</option>
+            <option value="6">6 guests</option>
+            <option value="7">7 guests</option>
+            <option value="8">8 guests</option>
+          </select>
+          <div id="seatMeter" class="flex gap-1.5 mt-2" aria-hidden="true">
+            <span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span>
+            <span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span><span class="seat-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5 mb-5">
+        <div>
+          <label for="resDate" class="block text-sm font-medium mb-1.5">Date</label>
+          <input id="resDate" name="resDate" type="date" required class="w-full rounded-xl border border-sumi/20 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-hanko">
+        </div>
+        <div>
+          <label for="resTime" class="block text-sm font-medium mb-1.5">Time</label>
+          <select id="resTime" name="resTime" required class="w-full rounded-xl border border-sumi/20 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-hanko">
+            <option value="">Choose…</option>
+            <option>5:00 PM</option><option>5:30 PM</option><option>6:00 PM</option><option>6:30 PM</option>
+            <option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option>
+            <option>9:00 PM</option><option>9:30 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <label for="resNotes" class="block text-sm font-medium mb-1.5">Notes <span class="text-inkSoft/50 font-normal">(allergies, occasion, seating preference)</span></label>
+        <textarea id="resNotes" name="resNotes" rows="3" maxlength="400" class="w-full rounded-xl border border-sumi/20 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-hanko"></textarea>
+      </div>
+
+      <p id="resFormError" class="hidden text-hanko text-sm mb-4" role="alert"></p>
+
+      <button type="submit" class="bg-hanko text-paper font-medium px-7 py-3.5 rounded-full hover:bg-sumi transition-colors">Request reservation</button>
+
+      <div id="resConfirm" class="hidden mt-5 bg-indigoDeep/10 border border-indigoDeep/20 rounded-xl px-5 py-4 text-sm">
+        <p class="font-medium text-indigoDeep mb-1">Request received.</p>
+        <p class="text-inkSoft">We'll confirm your table for <span data-confirm-detail></span> by email shortly.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- MAP + GENERAL CONTACT -->
+<section class="max-w-7xl mx-auto px-6 md:px-10 pb-24 grid md:grid-cols-2 gap-10 items-start">
+  <div class="reveal in">
+    <h2 class="font-serif text-2xl md:text-3xl font-semibold mb-4">Send a message</h2>
+    <p class="text-sm text-inkSoft/70 mb-6">Private events, press, or anything that isn't a reservation.</p>
+    <form id="contactForm" novalidate>
+      <div class="hp-field" aria-hidden="true">
+        <label for="cWebsite">Leave this field empty</label>
+        <input type="text" id="cWebsite" name="cWebsite" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="mb-4">
+        <label for="cName" class="block text-sm font-medium mb-1.5">Name</label>
+        <input id="cName" type="text" required maxlength="80" autocomplete="name" class="w-full rounded-xl border border-sumi/20 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-hanko">
+      </div>
+      <div class="mb-4">
+        <label for="cEmail" class="block text-sm font-medium mb-1.5">Email</label>
+        <input id="cEmail" type="email" required maxlength="120" autocomplete="email" class="w-full rounded-xl border border-sumi/20 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-hanko">
+      </div>
+      <div class="mb-4">
+        <label for="cMessage" class="block text-sm font-medium mb-1.5">Message</label>
+        <textarea id="cMessage" rows="4" required maxlength="800" class="w-full rounded-xl border border-sumi/20 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-hanko"></textarea>
+      </div>
+      <p id="contactFormError" class="hidden text-hanko text-sm mb-4" role="alert"></p>
+      <button type="submit" class="bg-sumi text-paper font-medium px-7 py-3.5 rounded-full hover:bg-hanko transition-colors">Send message</button>
+      <p id="contactConfirm" class="hidden mt-4 text-indigoDeep text-sm">Thanks — we'll get back to you within a day.</p>
+    </form>
+  </div>
+  <div class="reveal in rounded-2xl overflow-hidden aspect-[4/3] bg-sand border border-sumi/10">
+    <img src="https://picsum.photos/seed/mujinzo-map/700/520" width="700" height="520" loading="lazy" class="w-full h-full object-cover" alt="Map view of the neighborhood around Mujinzo on Lantern Row">
+  </div>
+</section>
+
+<footer class="border-t border-sumi/10 px-6 md:px-10 py-10 text-sm text-inkSoft/70">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-4">
+    <p>© <span data-year></span> Mujinzo — Robata &amp; Noodle Bar</p>
+    <p>118 Lantern Row · Open Tue–Sun, 5pm–11pm</p>
+  </div>
+</footer>
+
+<div id="mujinzoToastEl" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 bg-sumi text-paper text-sm px-5 py-3 rounded-full shadow-xl z-50" role="status" aria-live="polite"></div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

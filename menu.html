@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The full Mujinzo menu — small plates, robata grill, noodles and rice, sweets and drinks. Dietary tags included for every dish.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';">
+<title>Menu — Mujinzo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { paper:'#F3ECDD', sumi:'#17130F', hanko:'#C1442D', hankoDark:'#9B3320', gold:'#C9A24B', indigoDeep:'#1F3B3D', inkSoft:'#4A4234' },
+        fontFamily: { serif: ['Cormorant','serif'], sans: ['"Work Sans"','sans-serif'] }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-paper text-sumi font-sans antialiased">
+
+<!-- NAV -->
+<header class="sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-sumi/10">
+  <nav class="max-w-7xl mx-auto px-6 md:px-10 h-18 py-3 flex items-center justify-between">
+    <a href="index.html" class="font-serif text-2xl font-semibold tracking-wide">MUJIN<span class="text-hanko">ZO</span></a>
+    <div class="hidden md:flex items-center gap-8 text-sm relative">
+      <a href="index.html" class="hover:text-hanko transition-colors">Home</a>
+      <div class="relative">
+        <button id="menuDropdownToggle" aria-expanded="false" class="text-hanko font-medium flex items-center gap-1">Menu <span class="text-xs">▾</span></button>
+        <div id="menuDropdownPanel" class="dropdown-panel absolute top-8 left-0 bg-white shadow-xl rounded-xl border border-sumi/10 py-2 w-48">
+          <a href="menu.html#starters" class="block px-4 py-2 text-sm hover:bg-paper">Small Plates</a>
+          <a href="menu.html#robata" class="block px-4 py-2 text-sm hover:bg-paper">Robata Grill</a>
+          <a href="menu.html#noodles" class="block px-4 py-2 text-sm hover:bg-paper">Noodles &amp; Rice</a>
+          <a href="menu.html#sweets" class="block px-4 py-2 text-sm hover:bg-paper">Sweets &amp; Drinks</a>
+        </div>
+      </div>
+      <a href="about.html" class="hover:text-hanko transition-colors">About</a>
+      <a href="faq.html" class="hover:text-hanko transition-colors">FAQ</a>
+      <a href="testimonials.html" class="hover:text-hanko transition-colors">Testimonials</a>
+      <a href="contact.html" class="hover:text-hanko transition-colors">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="contact.html#reserve" class="hidden sm:inline-block bg-sumi text-paper text-sm font-medium px-5 py-2.5 rounded-full hover:bg-hanko transition-colors">Reserve a Table</a>
+      <button id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden p-2 -mr-2" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="md:hidden border-t border-sumi/10">
+    <div class="px-6 py-4 flex flex-col gap-3 text-sm">
+      <a href="index.html">Home</a>
+      <a href="menu.html" class="text-hanko font-medium">Menu</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="testimonials.html">Testimonials</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html#reserve" class="bg-sumi text-paper text-center font-medium px-5 py-2.5 rounded-full">Reserve a Table</a>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE HEADER -->
+<section class="max-w-4xl mx-auto px-6 md:px-10 pt-14 pb-8 text-center reveal in">
+  <p class="text-hanko text-sm font-medium tracking-[0.2em] uppercase mb-3">Updated weekly with the market</p>
+  <h1 class="font-serif text-4xl md:text-5xl font-semibold leading-tight mb-4">The Menu</h1>
+  <p class="text-inkSoft max-w-xl mx-auto">Small plates for the table, a live robata grill, and noodles built to order. V = vegetarian, VG = vegan, GF = gluten-free on request.</p>
+</section>
+
+<!-- FILTERS -->
+<div class="max-w-7xl mx-auto px-6 md:px-10 pb-6 sticky top-[72px] z-30">
+  <div id="menuFilters" class="flex flex-wrap gap-2 bg-paper/95 backdrop-blur py-3" role="tablist" aria-label="Filter menu by category">
+    <button data-filter="all" aria-pressed="true" class="bg-sumi text-paper text-sm font-medium px-4 py-2 rounded-full transition-colors">All</button>
+    <button data-filter="starters" aria-pressed="false" class="bg-transparent text-sumi border border-sumi/20 text-sm font-medium px-4 py-2 rounded-full hover:border-hanko transition-colors">Small Plates</button>
+    <button data-filter="robata" aria-pressed="false" class="bg-transparent text-sumi border border-sumi/20 text-sm font-medium px-4 py-2 rounded-full hover:border-hanko transition-colors">Robata Grill</button>
+    <button data-filter="noodles" aria-pressed="false" class="bg-transparent text-sumi border border-sumi/20 text-sm font-medium px-4 py-2 rounded-full hover:border-hanko transition-colors">Noodles &amp; Rice</button>
+    <button data-filter="sweets" aria-pressed="false" class="bg-transparent text-sumi border border-sumi/20 text-sm font-medium px-4 py-2 rounded-full hover:border-hanko transition-colors">Sweets &amp; Drinks</button>
+  </div>
+</div>
+
+<!-- MENU GRID -->
+<section class="max-w-7xl mx-auto px-6 md:px-10 pb-24">
+
+  <h2 id="starters" class="font-serif text-2xl font-semibold pt-8 pb-5 scroll-mt-40">Small Plates</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+    <div data-category="starters" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Charred Shishito Peppers</h3><span class="text-hanko font-medium whitespace-nowrap">$9</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Yuzu-koshō butter, flaky salt.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">VG · GF</span>
+    </div></div>
+    <div data-category="starters" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Hamachi Crudo</h3><span class="text-hanko font-medium whitespace-nowrap">$16</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Ponzu, fresno chili, shiso.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">GF</span>
+    </div></div>
+    <div data-category="starters" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Pork &amp; Chive Gyoza</h3><span class="text-hanko font-medium whitespace-nowrap">$12</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Five pieces, black vinegar, chili threads.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">Contains gluten</span>
+    </div></div>
+    <div data-category="starters" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Miso-Butter Corn</h3><span class="text-hanko font-medium whitespace-nowrap">$10</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Bonito flakes, scallion, chili crunch.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">GF</span>
+    </div></div>
+  </div>
+
+  <h2 id="robata" class="font-serif text-2xl font-semibold pt-4 pb-5 scroll-mt-40">Robata Grill</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+    <div data-category="robata" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Binchotan Chicken Skewers</h3><span class="text-hanko font-medium whitespace-nowrap">$14</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">House tare, shichimi.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">GF</span>
+    </div></div>
+    <div data-category="robata" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Miso-Glazed Black Cod</h3><span class="text-hanko font-medium whitespace-nowrap">$28</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Marinated three days, pickled daikon.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">GF</span>
+    </div></div>
+    <div data-category="robata" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Wagyu Short Rib</h3><span class="text-hanko font-medium whitespace-nowrap">$32</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Garlic chips, scallion, ponzu on the side.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">GF</span>
+    </div></div>
+    <div data-category="robata" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Grilled Eggplant</h3><span class="text-hanko font-medium whitespace-nowrap">$11</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Sweet miso glaze, toasted sesame.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">VG · GF</span>
+    </div></div>
+  </div>
+
+  <h2 id="noodles" class="font-serif text-2xl font-semibold pt-4 pb-5 scroll-mt-40">Noodles &amp; Rice</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+    <div data-category="noodles" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Tan Tan Mazemen</h3><span class="text-hanko font-medium whitespace-nowrap">$18</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Sesame, chili oil, soft egg, no broth.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">Contains gluten</span>
+    </div></div>
+    <div data-category="noodles" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Garlic Fried Rice</h3><span class="text-hanko font-medium whitespace-nowrap">$16</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Char siu, fried egg, scallion oil.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">GF available</span>
+    </div></div>
+    <div data-category="noodles" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Yaki Udon</h3><span class="text-hanko font-medium whitespace-nowrap">$17</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Seasonal vegetables, bonito, tare.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">Contains gluten</span>
+    </div></div>
+  </div>
+
+  <h2 id="sweets" class="font-serif text-2xl font-semibold pt-4 pb-5 scroll-mt-40">Sweets &amp; Drinks</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div data-category="sweets" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Black Sesame Soft Serve</h3><span class="text-hanko font-medium whitespace-nowrap">$8</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Puffed rice, honey drizzle.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">V · GF</span>
+    </div></div>
+    <div data-category="sweets" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Matcha Basque Cheesecake</h3><span class="text-hanko font-medium whitespace-nowrap">$10</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Burnt top, no crust.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">V</span>
+    </div></div>
+    <div data-category="sweets" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Sake Flight</h3><span class="text-hanko font-medium whitespace-nowrap">$18</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Chef's rotating selection, three pours.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">21+</span>
+    </div></div>
+    <div data-category="sweets" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">Yuzu Highball</h3><span class="text-hanko font-medium whitespace-nowrap">$12</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Shochu, soda, candied yuzu peel.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">21+</span>
+    </div></div>
+    <div data-category="sweets" class="tilt-card"><div class="tilt-card-inner bg-white rounded-2xl border border-sumi/10 p-5 h-full">
+      <div class="flex justify-between items-start gap-3 mb-1"><h3 class="font-serif text-lg">House Genmaicha</h3><span class="text-hanko font-medium whitespace-nowrap">$5</span></div>
+      <p class="text-sm text-inkSoft/70 mb-2">Toasted rice green tea, pot for two.</p>
+      <span class="text-xs bg-indigoDeep/10 text-indigoDeep px-2 py-0.5 rounded-full">VG · GF</span>
+    </div></div>
+  </div>
+</section>
+
+<footer class="border-t border-sumi/10 px-6 md:px-10 py-10 text-sm text-inkSoft/70">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-4">
+    <p>© <span data-year></span> Mujinzo — Robata &amp; Noodle Bar</p>
+    <p>118 Lantern Row · Open Tue–Sun, 5pm–11pm</p>
+  </div>
+</footer>
+
+<div id="mujinzoToastEl" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 bg-sumi text-paper text-sm px-5 py-3 rounded-full shadow-xl z-50" role="status" aria-live="polite"></div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

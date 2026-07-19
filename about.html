@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The story of Mujinzo — from parking-lot pop-up dinners to a full robata counter on Lantern Row.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';">
+<title>About — Mujinzo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { paper:'#F3ECDD', sumi:'#17130F', hanko:'#C1442D', hankoDark:'#9B3320', gold:'#C9A24B', indigoDeep:'#1F3B3D', inkSoft:'#4A4234' },
+        fontFamily: { serif: ['Cormorant','serif'], sans: ['"Work Sans"','sans-serif'] }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-paper text-sumi font-sans antialiased">
+
+<header class="sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-sumi/10">
+  <nav class="max-w-7xl mx-auto px-6 md:px-10 h-18 py-3 flex items-center justify-between">
+    <a href="index.html" class="font-serif text-2xl font-semibold tracking-wide">MUJIN<span class="text-hanko">ZO</span></a>
+    <div class="hidden md:flex items-center gap-8 text-sm relative">
+      <a href="index.html" class="hover:text-hanko transition-colors">Home</a>
+      <div class="relative">
+        <button id="menuDropdownToggle" aria-expanded="false" class="hover:text-hanko transition-colors flex items-center gap-1">Menu <span class="text-xs">▾</span></button>
+        <div id="menuDropdownPanel" class="dropdown-panel absolute top-8 left-0 bg-white shadow-xl rounded-xl border border-sumi/10 py-2 w-48">
+          <a href="menu.html#starters" class="block px-4 py-2 text-sm hover:bg-paper">Small Plates</a>
+          <a href="menu.html#robata" class="block px-4 py-2 text-sm hover:bg-paper">Robata Grill</a>
+          <a href="menu.html#noodles" class="block px-4 py-2 text-sm hover:bg-paper">Noodles &amp; Rice</a>
+          <a href="menu.html#sweets" class="block px-4 py-2 text-sm hover:bg-paper">Sweets &amp; Drinks</a>
+        </div>
+      </div>
+      <a href="about.html" aria-current="page" class="text-hanko font-medium">About</a>
+      <a href="faq.html" class="hover:text-hanko transition-colors">FAQ</a>
+      <a href="testimonials.html" class="hover:text-hanko transition-colors">Testimonials</a>
+      <a href="contact.html" class="hover:text-hanko transition-colors">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="contact.html#reserve" class="hidden sm:inline-block bg-sumi text-paper text-sm font-medium px-5 py-2.5 rounded-full hover:bg-hanko transition-colors">Reserve a Table</a>
+      <button id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden p-2 -mr-2" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="md:hidden border-t border-sumi/10">
+    <div class="px-6 py-4 flex flex-col gap-3 text-sm">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html" class="text-hanko font-medium">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="testimonials.html">Testimonials</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html#reserve" class="bg-sumi text-paper text-center font-medium px-5 py-2.5 rounded-full">Reserve a Table</a>
+    </div>
+  </div>
+</header>
+
+<!-- STORY -->
+<section class="max-w-4xl mx-auto px-6 md:px-10 pt-14 pb-16 text-center reveal in">
+  <p class="text-hanko text-sm font-medium tracking-[0.2em] uppercase mb-3">Our story</p>
+  <h1 class="font-serif text-4xl md:text-5xl font-semibold leading-tight mb-6">Started with a grill that didn't fit anywhere else.</h1>
+  <p class="text-inkSoft text-base md:text-lg max-w-2xl mx-auto">Kenji Sato trained on the robata line in Osaka; Elena Cruz grew up cooking alongside her Lola in a Manila carinderia. They met in a shared commercial kitchen at 2am, arguing about how long to marinate short rib. Mujinzo is the restaurant that argument turned into — Japanese grill technique meeting the bright, sour, chili-forward flavors Elena grew up on.</p>
+</section>
+
+<!-- MOSAIC GALLERY -->
+<section class="max-w-7xl mx-auto px-6 md:px-10 pb-20">
+  <div class="grid grid-cols-6 md:grid-cols-12 gap-3 md:gap-4 auto-rows-[90px] md:auto-rows-[110px]">
+    <div class="mosaic-tile col-span-4 md:col-span-5 row-span-3 rounded-2xl overflow-hidden"><img src="https://picsum.photos/seed/mujinzo-counter/700/700" width="700" height="700" loading="lazy" class="w-full h-full object-cover" alt="Cooks working the robata grill counter">
+    </div>
+    <div class="mosaic-tile col-span-2 md:col-span-3 row-span-2 rounded-2xl overflow-hidden"><img src="https://picsum.photos/seed/mujinzo-coals/500/400" width="500" height="400" loading="lazy" class="w-full h-full object-cover" alt="Binchotan coals glowing under the grill"></div>
+    <div class="mosaic-tile col-span-2 md:col-span-4 row-span-2 rounded-2xl overflow-hidden bg-indigoDeep flex items-center justify-center p-4">
+      <p class="font-serif text-paper text-lg md:text-xl text-center leading-snug">"We taste everything twice before it goes out."</p>
+    </div>
+    <div class="mosaic-tile col-span-3 md:col-span-3 row-span-2 rounded-2xl overflow-hidden"><img src="https://picsum.photos/seed/mujinzo-prep/450/400" width="450" height="400" loading="lazy" class="w-full h-full object-cover" alt="Prepping vegetables for the noodle bar"></div>
+    <div class="mosaic-tile col-span-3 md:col-span-4 row-span-1 rounded-2xl overflow-hidden bg-hanko flex items-center px-5">
+      <p class="text-paper text-sm font-medium">Grill counter seats 14 · book ahead on weekends</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE (a genuine sequence — restaurant's history — numbering carries real information) -->
+<section class="bg-sumi text-paper py-20 md:py-24 px-6 md:px-10">
+  <div class="max-w-3xl mx-auto">
+    <p class="text-gold text-sm tracking-[0.2em] uppercase mb-8 text-center reveal in">How we got here</p>
+    <ol class="space-y-10">
+      <li class="reveal in flex gap-6">
+        <span class="font-serif text-2xl text-hanko shrink-0 w-16">01</span>
+        <div>
+          <p class="text-sm text-paper/50 mb-1">2018</p>
+          <h3 class="font-serif text-xl mb-1">Pop-up dinners, borrowed kitchen</h3>
+          <p class="text-paper/70 text-sm">Twelve seats, one grill, reservations taken by text message.</p>
+        </div>
+      </li>
+      <li class="reveal in flex gap-6">
+        <span class="font-serif text-2xl text-hanko shrink-0 w-16">02</span>
+        <div>
+          <p class="text-sm text-paper/50 mb-1">2019</p>
+          <h3 class="font-serif text-xl mb-1">Mujinzo opens on Lantern Row</h3>
+          <p class="text-paper/70 text-sm">A permanent counter, finally — same grill, four times the seats.</p>
+        </div>
+      </li>
+      <li class="reveal in flex gap-6">
+        <span class="font-serif text-2xl text-hanko shrink-0 w-16">03</span>
+        <div>
+          <p class="text-sm text-paper/50 mb-1">2021</p>
+          <h3 class="font-serif text-xl mb-1">Best New Restaurant semifinalist nod</h3>
+          <p class="text-paper/70 text-sm">The wait list got longer; the menu stayed the same size.</p>
+        </div>
+      </li>
+      <li class="reveal in flex gap-6">
+        <span class="font-serif text-2xl text-hanko shrink-0 w-16">04</span>
+        <div>
+          <p class="text-sm text-paper/50 mb-1">2023</p>
+          <h3 class="font-serif text-xl mb-1">Second grill, doubled counter seating</h3>
+          <p class="text-paper/70 text-sm">Fourteen stools now — still not enough on Fridays.</p>
+        </div>
+      </li>
+      <li class="reveal in flex gap-6">
+        <span class="font-serif text-2xl text-hanko shrink-0 w-16">05</span>
+        <div>
+          <p class="text-sm text-paper/50 mb-1">Today</p>
+          <h3 class="font-serif text-xl mb-1">Around 10,000 covers a year</h3>
+          <p class="text-paper/70 text-sm">Still cooked by the same two people who started it, most nights.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<footer class="border-t border-sumi/10 px-6 md:px-10 py-10 text-sm text-inkSoft/70">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-4">
+    <p>© <span data-year></span> Mujinzo — Robata &amp; Noodle Bar</p>
+    <p>118 Lantern Row · Open Tue–Sun, 5pm–11pm</p>
+  </div>
+</footer>
+
+<div id="mujinzoToastEl" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 bg-sumi text-paper text-sm px-5 py-3 rounded-full shadow-xl z-50" role="status" aria-live="polite"></div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

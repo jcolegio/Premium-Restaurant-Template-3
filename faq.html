@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Answers to common questions about reservations, dietary options, private events, and policies at Mujinzo.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none';">
+<title>FAQ — Mujinzo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { paper:'#F3ECDD', sumi:'#17130F', hanko:'#C1442D', hankoDark:'#9B3320', gold:'#C9A24B', indigoDeep:'#1F3B3D', inkSoft:'#4A4234' },
+        fontFamily: { serif: ['Cormorant','serif'], sans: ['"Work Sans"','sans-serif'] }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-paper text-sumi font-sans antialiased">
+
+<header class="sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-sumi/10">
+  <nav class="max-w-7xl mx-auto px-6 md:px-10 h-18 py-3 flex items-center justify-between">
+    <a href="index.html" class="font-serif text-2xl font-semibold tracking-wide">MUJIN<span class="text-hanko">ZO</span></a>
+    <div class="hidden md:flex items-center gap-8 text-sm relative">
+      <a href="index.html" class="hover:text-hanko transition-colors">Home</a>
+      <div class="relative">
+        <button id="menuDropdownToggle" aria-expanded="false" class="hover:text-hanko transition-colors flex items-center gap-1">Menu <span class="text-xs">▾</span></button>
+        <div id="menuDropdownPanel" class="dropdown-panel absolute top-8 left-0 bg-white shadow-xl rounded-xl border border-sumi/10 py-2 w-48">
+          <a href="menu.html#starters" class="block px-4 py-2 text-sm hover:bg-paper">Small Plates</a>
+          <a href="menu.html#robata" class="block px-4 py-2 text-sm hover:bg-paper">Robata Grill</a>
+          <a href="menu.html#noodles" class="block px-4 py-2 text-sm hover:bg-paper">Noodles &amp; Rice</a>
+          <a href="menu.html#sweets" class="block px-4 py-2 text-sm hover:bg-paper">Sweets &amp; Drinks</a>
+        </div>
+      </div>
+      <a href="about.html" class="hover:text-hanko transition-colors">About</a>
+      <a href="faq.html" aria-current="page" class="text-hanko font-medium">FAQ</a>
+      <a href="testimonials.html" class="hover:text-hanko transition-colors">Testimonials</a>
+      <a href="contact.html" class="hover:text-hanko transition-colors">Contact</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="contact.html#reserve" class="hidden sm:inline-block bg-sumi text-paper text-sm font-medium px-5 py-2.5 rounded-full hover:bg-hanko transition-colors">Reserve a Table</a>
+      <button id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileMenu" class="md:hidden p-2 -mr-2" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="md:hidden border-t border-sumi/10">
+    <div class="px-6 py-4 flex flex-col gap-3 text-sm">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">About</a>
+      <a href="faq.html" class="text-hanko font-medium">FAQ</a>
+      <a href="testimonials.html">Testimonials</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html#reserve" class="bg-sumi text-paper text-center font-medium px-5 py-2.5 rounded-full">Reserve a Table</a>
+    </div>
+  </div>
+</header>
+
+<section class="max-w-4xl mx-auto px-6 md:px-10 pt-14 pb-10 text-center reveal in">
+  <p class="text-hanko text-sm font-medium tracking-[0.2em] uppercase mb-3">Before you visit</p>
+  <h1 class="font-serif text-4xl md:text-5xl font-semibold leading-tight mb-4">Frequently Asked Questions</h1>
+</section>
+
+<section class="max-w-3xl mx-auto px-6 md:px-10 pb-24">
+
+  <h2 class="font-serif text-xl font-semibold mb-4 reveal in">Reservations</h2>
+  <div class="accordion-group mb-12 space-y-3">
+    <div class="accordion-item reveal in bg-white rounded-2xl border border-sumi/10">
+      <button class="accordion-trigger w-full flex justify-between items-center gap-4 px-5 py-4 text-left" aria-expanded="false">
+        <span class="font-medium">How far in advance should I book?</span>
+        <span class="accordion-chevron text-hanko text-xl leading-none">＋</span>
+      </button>
+      <div class="accordion-panel px-5"><p class="pb-4 text-sm text-inkSoft/80">We take bookings up to 90 days out. Weekends fill about two weeks ahead; weeknights are usually easier to grab last-minute.</p></div>
+    </div>
+    <div class="accordion-item reveal in bg-white rounded-2xl border border-sumi/10">
+      <button class="accordion-trigger w-full flex justify-between items-center gap-4 px-5 py-4 text-left" aria-expanded="false">
+        <span class="font-medium">Do you take walk-ins?</span>
+        <span class="accordion-chevron text-hanko text-xl leading-none">＋</span>
+      </button>
+      <div class="accordion-panel px-5"><p class="pb-4 text-sm text-inkSoft/80">Always welcome. A few grill-counter stools are held back for walk-ins every night, first come first served.</p></div>
+    </div>
+    <div class="accordion-item reveal in bg-white rounded-2xl border border-sumi/10">
+      <button class="accordion-trigger w-full flex justify-between items-center gap-4 px-5 py-4 text-left" aria-expanded="false">
+        <span class="font-medium">What's the cancellation policy?</span>
+        <span class="accordion-chevron text-hanko text-xl leading-none">＋</span>
+      </button>
+      <div class="accordion-panel px-5"><p class="pb-4 text-sm text-inkSoft/80">Cancel or change up to 2 hours before your booking with no charge. Parties of 6+ that no-show may be asked for a card on file for future bookings.</p></div>
+    </div>
+    <div class="accordion-item reveal in bg-white rounded-2xl border border-sumi/10">
+      <button class="accordion-trigger w-full flex justify-between items-center gap-4 px-5 py-4 text-left" aria-expanded="false">
+        <span class="font-medium">Can I book for a party larger than 8?</span>
+        <span class="accordion-chevron text-hanko text-xl leading-none">＋</span>
+      </button>
+      <div class="accordion-panel px-5"><p class="pb-4 text-sm text-inkSoft/80">Yes — for groups of 9 or more, send us a message through the contact page instead of the online form so we can plan the grill accordingly.</p></div>
+    </div>
+  </div>
+
+  <h2 class="font-serif text-xl font-semibold mb-4 reveal in">Menu &amp; Dietary</h2>
+  <div class="accordion-group mb-12 space-y-3">
+    <div class="accordion-item reveal in bg-white rounded-2xl border border-sumi/10">
+      <button class="accordion-trigger w-full flex justify-between items-center gap-4 px-5 py-4 text-left" aria-expanded="false">
+        <span class="font-medium">Do you have vegetarian or vegan options?</span>
+        <span class="accordion-chevron text-hanko text-xl leading-none">＋</span>
+      </button>
+      <div class="accordion-panel px-5"><p class="pb-4 text-sm text-inkSoft/80">Yes — look for the V and VG tags on the menu. Several robata vegetables and small plates are vegan as written.</p></div>
+    </div>
+    <div class="accordion-item reveal in bg-white rounded-2xl border border-sumi/10">
+      <button class="accordion-trigger w-full flex justify-between items-center gap-4 px-5 py-4 text-left" aria-expanded="false">
+        <span class="font-medium">Can dishes be made gluten-free?</span>
+        <span class="accordion-chevron text-hanko text-xl leading-none">＋</span>
+      </button>
+      <div class="accordion-panel px-5"><p class="pb-4 text-sm text-inkSoft/80">Most robata and small plates are naturally GF or can be adapted. Noodle dishes use wheat noodles and can't be substituted, but rice dishes are a good alternative.</p></div>
+    </div>
+    <div class="accordion-item reveal in bg-white rounded-2xl border border-sumi/10">
+      <button class="accordion-trigger w-full flex justify-between items-center gap-4 px-5 py-4 text-left" aria-expanded="false">
+        <span class="font-medium">How spicy is the food?</span>
+        <span class="accordion-chevron text-hanko text-xl leading-none">＋</span>
+      </button>
+      <div class="accordion-panel px-5"><p class="pb-4 text-sm text-inkSoft/80">Most dishes are mild to medium. Chili oil and shichimi are served on the side for anyone who wants more heat.</p></div>
+    </div>
+    <div class="accordion-item reveal in bg-white rounded-2xl border border-sumi/10">
+      <button class="accordion-trigger w-full flex justify-between items-center gap-4 px-5 py-4 text-left" aria-expanded="false">
+        <span class="font-medium">I have a food allergy — what should I do?</span>
+        <span class="accordion-chevron text-hanko text-xl leading-none">＋</span>
+      </button>
+      <div class="accordion-panel px-5"><p class="pb-4 text-sm text-inkSoft/80">Note it in the reservation form or tell your server when you arrive. Our kitchen handles shellfish, sesame, and soy throughout, so please flag any severe allergy directly.</p></div>
+    </div>
+  </div>
+
+  <h2 class="font-serif text-xl font-semibold mb-4 reveal in">Private Events</h2>
+  <div class="accordion-group mb-12 space-y-3">
+    <div class="accordion-item reveal in bg-white rounded-2xl border border-sumi/10">
+      <button class="accordion-trigger w-full flex justify-between items-center gap-4 px-5 py-4 text-left" aria-expanded="false">
+        <span class="font-medium">Can we book the whole restaurant?</span>
+        <span class="accordion-chevron text-hanko text-xl leading-none">＋</span>
+      </button>
+      <div class="accordion-panel px-5"><p class="pb-4 text-sm text-inkSoft/80">Full buyouts are available on Mondays, when we're normally closed. Message us with your date and guest count.</p></div>
+    </div>
+    <div class="accordion-item reveal in bg-white rounded-2xl border border-sumi/10">
+      <button class="accordion-trigger w-full flex justify-between items-center gap-4 px-5 py-4 text-left" aria-expanded="false">
+        <span class="font-medium">Do you offer a set omakase-style menu for groups?</span>
+        <span class="accordion-chevron text-hanko text-xl leading-none">＋</span>
+      </button>
+      <div class="accordion-panel px-5"><p class="pb-4 text-sm text-inkSoft/80">Yes, chef's-choice grill tastings are available for parties of 6+ with 48 hours' notice.</p></div>
+    </div>
+  </div>
+
+  <h2 class="font-serif text-xl font-semibold mb-4 reveal in">Policies</h2>
+  <div class="accordion-group space-y-3">
+    <div class="accordion-item reveal in bg-white rounded-2xl border border-sumi/10">
+      <button class="accordion-trigger w-full flex justify-between items-center gap-4 px-5 py-4 text-left" aria-expanded="false">
+        <span class="font-medium">Is there a dress code?</span>
+        <span class="accordion-chevron text-hanko text-xl leading-none">＋</span>
+      </button>
+      <div class="accordion-panel px-5"><p class="pb-4 text-sm text-inkSoft/80">None — come as you are. Most regulars are in whatever they wore to work.</p></div>
+    </div>
+    <div class="accordion-item reveal in bg-white rounded-2xl border border-sumi/10">
+      <button class="accordion-trigger w-full flex justify-between items-center gap-4 px-5 py-4 text-left" aria-expanded="false">
+        <span class="font-medium">Are kids welcome?</span>
+        <span class="accordion-chevron text-hanko text-xl leading-none">＋</span>
+      </button>
+      <div class="accordion-panel px-5"><p class="pb-4 text-sm text-inkSoft/80">Absolutely, at the tables. The grill counter itself is a hot, close-quarters spot we recommend for adults.</p></div>
+    </div>
+    <div class="accordion-item reveal in bg-white rounded-2xl border border-sumi/10">
+      <button class="accordion-trigger w-full flex justify-between items-center gap-4 px-5 py-4 text-left" aria-expanded="false">
+        <span class="font-medium">Is there parking nearby?</span>
+        <span class="accordion-chevron text-hanko text-xl leading-none">＋</span>
+      </button>
+      <div class="accordion-panel px-5"><p class="pb-4 text-sm text-inkSoft/80">Street parking on Lantern Row, plus a public lot one block north on Kiln Street after 5pm.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-sumi/10 px-6 md:px-10 py-10 text-sm text-inkSoft/70">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-4">
+    <p>© <span data-year></span> Mujinzo — Robata &amp; Noodle Bar</p>
+    <p>118 Lantern Row · Open Tue–Sun, 5pm–11pm</p>
+  </div>
+</footer>
+
+<div id="mujinzoToastEl" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 bg-sumi text-paper text-sm px-5 py-3 rounded-full shadow-xl z-50" role="status" aria-live="polite"></div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
